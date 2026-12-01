@@ -1,0 +1,7 @@
+offered_per_class_mbps,total_offered_mbps,scenario,total_throughput_mbps,high_throughput_mbps,high_latency_ms,high_loss_pct,overall_loss_pct,jains_index
+2,6,Baseline,5.964,1.986,1.52,0.00,0.00,1.0000
+2,6,QoS Enabled,5.760,2.001,5.20,0.00,0.00,0.9965
+4,12,Baseline,8.657,2.886,437.36,0.00,0.00,1.0000
+4,12,QoS Enabled,7.274,3.693,212.74,0.00,0.06,0.8580
+6,18,Baseline,8.006,2.669,489.00,0.00,0.00,1.0000
+6,18,QoS Enabled,5.830,3.094,422.39,0.00,0.05,0.8246

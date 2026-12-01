@@ -1,0 +1,19 @@
+scenario,offered_per_class_mbps,traffic_class,udp_port,packets_sent,packets_received,loss_pct
+Baseline,2,High,5001,4288,4288,0.00
+Baseline,2,Medium,5002,4288,4288,0.00
+Baseline,2,Low,5003,4288,4288,0.00
+QoS Enabled,2,High,5001,4288,4288,0.00
+QoS Enabled,2,Medium,5002,4287,4287,0.00
+QoS Enabled,2,Low,5003,3989,3989,0.00
+Baseline,4,High,5001,6448,6448,0.00
+Baseline,4,Medium,5002,6440,6440,0.00
+Baseline,4,Low,5003,6452,6452,0.00
+QoS Enabled,4,High,5001,8176,8176,0.00
+QoS Enabled,4,Medium,5002,5193,5193,0.00
+QoS Enabled,4,Low,5003,3007,2997,0.36
+Baseline,6,High,5001,5968,5968,0.00
+Baseline,6,Medium,5002,5970,5970,0.00
+Baseline,6,Low,5003,5968,5968,0.00
+QoS Enabled,6,High,5001,6899,6899,0.00
+QoS Enabled,6,Medium,5002,4169,4169,0.00
+QoS Enabled,6,Low,5003,2169,2162,0.30

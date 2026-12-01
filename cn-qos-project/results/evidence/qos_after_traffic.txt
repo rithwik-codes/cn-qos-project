@@ -1,0 +1,68 @@
+### qos_after_traffic  (2026-11-03 04:28:31)
+
+$ ovs-vsctl list QoS
+_uuid               : 4dbd6174-850f-4aaf-afff-1d6ee7c4918c
+external_ids        : {}
+other_config        : {max-rate="10000000"}
+queues              : {1=24385ccd-1deb-4a75-afb4-22d4d302c19e, 2=467d44ba-b0e7-4e0a-8693-2a9b1746a3c1, 3=a8fe77ff-c251-4e4c-98fb-ce72a7afcef5}
+type                : linux-htb
+
+$ ovs-vsctl list Queue
+_uuid               : 24385ccd-1deb-4a75-afb4-22d4d302c19e
+dscp                : []
+external_ids        : {}
+other_config        : {max-rate="5000000", min-rate="3000000", priority="1"}
+
+_uuid               : 467d44ba-b0e7-4e0a-8693-2a9b1746a3c1
+dscp                : []
+external_ids        : {}
+other_config        : {max-rate="3000000", min-rate="1000000", priority="2"}
+
+_uuid               : a8fe77ff-c251-4e4c-98fb-ce72a7afcef5
+dscp                : []
+external_ids        : {}
+other_config        : {max-rate="2000000", min-rate="500000", priority="3"}
+
+$ ovs-ofctl -O OpenFlow13 dump-flows s1
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x0, duration=166.350s, table=0, n_packets=0, n_bytes=0, priority=300,udp,nw_dst=10.0.0.1,tp_dst=5001 actions=set_queue:1,output:1
+ cookie=0x0, duration=166.350s, table=0, n_packets=18914, n_bytes=27273988, priority=300,udp,nw_dst=10.0.0.2,tp_dst=5001 actions=set_queue:1,output:2
+ cookie=0x0, duration=166.350s, table=0, n_packets=0, n_bytes=0, priority=300,udp,nw_dst=10.0.0.3,tp_dst=5001 actions=set_queue:1,output:3
+ cookie=0x0, duration=166.350s, table=0, n_packets=0, n_bytes=0, priority=200,udp,nw_dst=10.0.0.1,tp_dst=5002 actions=set_queue:2,output:1
+ cookie=0x0, duration=166.350s, table=0, n_packets=17461, n_bytes=25178762, priority=200,udp,nw_dst=10.0.0.2,tp_dst=5002 actions=set_queue:2,output:2
+ cookie=0x0, duration=166.350s, table=0, n_packets=0, n_bytes=0, priority=200,udp,nw_dst=10.0.0.3,tp_dst=5002 actions=set_queue:2,output:3
+ cookie=0x0, duration=166.350s, table=0, n_packets=0, n_bytes=0, priority=100,udp,nw_dst=10.0.0.1,tp_dst=5003 actions=set_queue:3,output:1
+ cookie=0x0, duration=166.350s, table=0, n_packets=16100, n_bytes=23216200, priority=100,udp,nw_dst=10.0.0.2,tp_dst=5003 actions=set_queue:3,output:2
+ cookie=0x0, duration=166.350s, table=0, n_packets=0, n_bytes=0, priority=100,udp,nw_dst=10.0.0.3,tp_dst=5003 actions=set_queue:3,output:3
+ cookie=0x0, duration=166.350s, table=0, n_packets=78, n_bytes=6732, priority=1 actions=NORMAL
+
+$ tc -s class show dev s1-eth2
+class htb 1:1 parent 1:fffe prio 0 rate 12Kbit ceil 10Mbit burst 1563b cburst 1564b
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 0 borrowed: 0 giants: 0
+ tokens: 16291666 ctokens: 19550
+
+class htb 1:fffe root rate 10Mbit ceil 10Mbit burst 1500b cburst 1500b
+ Sent 11113494 bytes 7707 pkt (dropped 0, overlimits 3871 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 3670 borrowed: 0 giants: 0
+ tokens: 408 ctokens: 408
+
+class htb 1:2 parent 1:fffe prio 1 rate 3Mbit ceil 5Mbit burst 1563b cburst 1564b
+ Sent 5609380 bytes 3890 pkt (dropped 0, overlimits 3309 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 2531 borrowed: 1359 giants: 0
+ tokens: -8541 ctokens: -32209
+
+class htb 1:3 parent 1:fffe prio 2 rate 1Mbit ceil 3Mbit burst 1564b cburst 1563b
+ Sent 3527132 bytes 2446 pkt (dropped 0, overlimits 2046 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 972 borrowed: 1474 giants: 0
+ tokens: -122588 ctokens: -56198
+
+class htb 1:4 parent 1:fffe prio 3 rate 500Kbit ceil 2Mbit burst 1564b cburst 1564b
+ Sent 1976982 bytes 1371 pkt (dropped 0, overlimits 831 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 534 borrowed: 837 giants: 0
+ tokens: -157515 ctokens: -89051

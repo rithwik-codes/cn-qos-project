@@ -1,0 +1,7 @@
+scenario,offered_per_class_mbps,high_mbps,medium_mbps,low_mbps,jains_fairness_index
+Baseline,2,1.986,1.993,1.986,1.0000
+QoS Enabled,2,2.001,2.000,1.759,0.9965
+Baseline,4,2.886,2.886,2.885,1.0000
+QoS Enabled,4,3.693,2.294,1.287,0.8580
+Baseline,6,2.669,2.668,2.669,1.0000
+QoS Enabled,6,3.094,1.827,0.908,0.8246

@@ -1,0 +1,35 @@
+### Mininet topology (final system)
+
+host h1: IP 10.0.0.1  MAC 00:00:00:00:00:01
+host h2: IP 10.0.0.2  MAC 00:00:00:00:00:02
+host h3: IP 10.0.0.3  MAC 00:00:00:00:00:03
+
+link: h1-eth0<->s1-eth1
+link: h2-eth0<->s1-eth2
+link: h3-eth0<->s1-eth3
+
+### Connectivity test (ping between all host pairs)
+h1 -> h2 : OK
+h1 -> h3 : OK
+h2 -> h1 : OK
+h2 -> h3 : OK
+h3 -> h1 : OK
+h3 -> h2 : OK
+*** Results: 0% dropped (6/6 received)
+
+$ ovs-vsctl show
+44b7a62a-2ef8-49f8-b5cf-6c178f667558
+    Bridge s1
+        Controller "tcp:127.0.0.1:6653"
+            is_connected: true
+        fail_mode: secure
+        Port s1-eth1
+            Interface s1-eth1
+        Port s1-eth3
+            Interface s1-eth3
+        Port s1-eth2
+            Interface s1-eth2
+        Port s1
+            Interface s1
+                type: internal
+    ovs_version: "3.7.1"

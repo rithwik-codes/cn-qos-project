@@ -1,0 +1,19 @@
+scenario,offered_per_class_mbps,traffic_class,udp_port,avg_latency_ms,p95_latency_ms,max_latency_ms
+Baseline,2,High,5001,1.52,1.80,111.04
+Baseline,2,Medium,5002,1.55,1.73,109.78
+Baseline,2,Low,5003,1.58,1.72,113.74
+QoS Enabled,2,High,5001,5.20,38.38,152.67
+QoS Enabled,2,Medium,5002,16.65,102.96,252.29
+QoS Enabled,2,Low,5003,675.00,1172.15,1712.35
+Baseline,4,High,5001,437.36,681.62,1046.60
+Baseline,4,Medium,5002,436.73,674.45,1048.71
+Baseline,4,Low,5003,438.73,683.58,1053.34
+QoS Enabled,4,High,5001,212.74,453.68,1000.71
+QoS Enabled,4,Medium,5002,562.39,861.79,1368.61
+QoS Enabled,4,Low,5003,1008.03,1494.64,2448.40
+Baseline,6,High,5001,489.00,729.75,1217.97
+Baseline,6,Medium,5002,488.39,729.66,1208.36
+Baseline,6,Low,5003,488.81,726.24,1212.80
+QoS Enabled,6,High,5001,422.39,720.71,1349.50
+QoS Enabled,6,Medium,5002,728.67,1201.63,1982.38
+QoS Enabled,6,Low,5003,1407.53,2271.75,3408.32

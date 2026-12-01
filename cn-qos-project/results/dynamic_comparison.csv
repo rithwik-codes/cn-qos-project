@@ -1,0 +1,7 @@
+controller_monitor,traffic_class,throughput_mbps,avg_latency_ms,loss_pct
+OFF (static QoS),High,3.765,334.75,0.00
+OFF (static QoS),Medium,2.880,459.27,0.00
+OFF (static QoS),Low,0.468,1417.00,0.00
+ON (dynamic),High,3.990,82.30,0.00
+ON (dynamic),Medium,3.217,407.34,0.00
+ON (dynamic),Low,0.539,1220.59,0.00

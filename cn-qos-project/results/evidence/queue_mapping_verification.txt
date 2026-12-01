@@ -1,0 +1,10 @@
+[PASS] QoS attached to s1-eth1
+[PASS] QoS attached to s1-eth2
+[PASS] QoS attached to s1-eth3
+[PASS] Controller rule: UDP 5001 (High) -> set_queue:1
+[PASS] OVS queue id 1 exists for High
+[PASS] Controller rule: UDP 5002 (Medium) -> set_queue:2
+[PASS] OVS queue id 2 exists for Medium
+[PASS] Controller rule: UDP 5003 (Low) -> set_queue:3
+[PASS] OVS queue id 3 exists for Low
+RESULT: ALL CHECKS PASSED

@@ -1,0 +1,19 @@
+scenario,offered_per_class_mbps,traffic_class,udp_port,throughput_mbps
+Baseline,2,High,5001,1.986
+Baseline,2,Medium,5002,1.993
+Baseline,2,Low,5003,1.986
+QoS Enabled,2,High,5001,2.001
+QoS Enabled,2,Medium,5002,2.000
+QoS Enabled,2,Low,5003,1.759
+Baseline,4,High,5001,2.886
+Baseline,4,Medium,5002,2.886
+Baseline,4,Low,5003,2.885
+QoS Enabled,4,High,5001,3.693
+QoS Enabled,4,Medium,5002,2.294
+QoS Enabled,4,Low,5003,1.287
+Baseline,6,High,5001,2.669
+Baseline,6,Medium,5002,2.668
+Baseline,6,Low,5003,2.669
+QoS Enabled,6,High,5001,3.094
+QoS Enabled,6,Medium,5002,1.827
+QoS Enabled,6,Low,5003,0.908
